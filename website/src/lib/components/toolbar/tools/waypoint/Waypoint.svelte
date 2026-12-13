@@ -38,8 +38,8 @@
     let sortedSymbols = $derived(
         Object.entries(symbols).sort((a, b) => {
             return i18n
-                ._(`gpx.symbol.${a[0]}`)
-                .localeCompare(i18n._(`gpx.symbol.${b[0]}`), i18n.lang);
+                ._(`gpx.symbol.${a[0]}`, a[1].value)
+                .localeCompare(i18n._(`gpx.symbol.${b[0]}`, b[1].value), i18n.lang);
         })
     );
 
@@ -222,7 +222,7 @@
                                 {@const Component = symbols[symbolKey].icon}
                                 <Component size="14" />
                             {/if}
-                            {i18n._(`gpx.symbol.${symbolKey}`)}
+                            {i18n._(`gpx.symbol.${symbolKey}`, sym)}
                         {:else}
                             {sym}
                         {/if}
@@ -238,7 +238,7 @@
                                 {:else}
                                     <span class="w-4 inline-block"></span>
                                 {/if}
-                                {i18n._(`gpx.symbol.${key}`)}
+                                {i18n._(`gpx.symbol.${key}`, symbol.value)}
                             </span>
                         </Select.Item>
                     {/each}

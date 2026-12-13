@@ -67,7 +67,7 @@
                     {:else}
                         <span class="w-4 inline-block"></span>
                     {/if}
-                    {i18n._(`gpx.symbol.${symbolKey}`)}
+                    {i18n._(`gpx.symbol.${symbolKey}`, waypoint.item.sym)}
                 </span>
                 <Dot size="16" />
             {/if}
