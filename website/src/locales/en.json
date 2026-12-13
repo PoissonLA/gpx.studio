@@ -666,6 +666,18 @@
             "piano": "Piano",
             "ghost": "Ghost",
             "baby": "Baby Care"
+        },
+        "symbol_category": {
+            "markers": "Markers",
+            "trail": "Trail",
+            "nature": "Nature",
+            "weather": "Weather",
+            "animals": "Animals",
+            "accommodation": "Accommodation",
+            "food": "Food & Shops",
+            "transport": "Transport",
+            "services": "Services",
+            "leisure": "Culture & Leisure"
         }
     },
     "homepage": {

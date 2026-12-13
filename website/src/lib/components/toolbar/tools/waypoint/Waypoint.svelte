@@ -3,13 +3,12 @@
     import { Textarea } from '$lib/components/ui/textarea';
     import { Label } from '$lib/components/ui/label/index.js';
     import { Button } from '$lib/components/ui/button';
-    import * as Select from '$lib/components/ui/select';
     import { i18n } from '$lib/i18n/i18n.svelte';
     import Help from '$lib/components/Help.svelte';
     import { onDestroy, onMount, untrack } from 'svelte';
     import { getURLForLanguage } from '$lib/utils';
     import { MapPin, CircleX, Save } from '@lucide/svelte';
-    import { getSymbolKey, symbols } from '$lib/data/symbols';
+    import { getSymbolKey } from '$lib/data/symbols';
     import { engine } from '$lib/engine';
     import { selectionSize } from '$lib/engine/selection-helpers';
     import { getElevation } from '$lib/utils';
@@ -18,6 +17,7 @@
     import { mapCursor, MapCursorState } from '$lib/state/map-cursor';
     import { Marker, type MapMouseEvent } from 'maplibre-gl';
     import { getSvgForSymbol, WAYPOINT_MARKER_SIZE } from '$lib/data/symbols';
+    import SymbolPicker from './SymbolPicker.svelte';
 
     let props: {
         class?: string;
@@ -34,14 +34,6 @@
     const { selection } = engine;
 
     let canCreate = $derived(selectionSize($selection) > 0);
-
-    let sortedSymbols = $derived(
-        Object.entries(symbols).sort((a, b) => {
-            return i18n
-                ._(`gpx.symbol.${a[0]}`, a[1].value)
-                .localeCompare(i18n._(`gpx.symbol.${b[0]}`, b[1].value), i18n.lang);
-        })
-    );
 
     let marker: Marker | null = null;
 
@@ -210,40 +202,11 @@
         </div>
         <div class="flex flex-col gap-1">
             <Label for="symbol">{i18n._('toolbar.waypoint.icon')}</Label>
-            <Select.Root bind:value={sym} type="single">
-                <Select.Trigger
-                    id="symbol"
-                    class="w-full"
-                    disabled={!canCreate && !$selectedWaypoint}
-                >
-                    <span class="flex flex-row gap-1.5 items-center">
-                        {#if symbolKey}
-                            {#if symbols[symbolKey].icon}
-                                {@const Component = symbols[symbolKey].icon}
-                                <Component size="14" />
-                            {/if}
-                            {i18n._(`gpx.symbol.${symbolKey}`, sym)}
-                        {:else}
-                            {sym}
-                        {/if}
-                    </span>
-                </Select.Trigger>
-                <Select.Content class="max-h-60">
-                    {#each sortedSymbols as [key, symbol] (key)}
-                        <Select.Item value={symbol.value}>
-                            <span>
-                                {#if symbol.icon}
-                                    {@const Component = symbol.icon}
-                                    <Component size="14" class="inline-block align-sub" />
-                                {:else}
-                                    <span class="w-4 inline-block"></span>
-                                {/if}
-                                {i18n._(`gpx.symbol.${key}`, symbol.value)}
-                            </span>
-                        </Select.Item>
-                    {/each}
-                </Select.Content>
-            </Select.Root>
+            <SymbolPicker
+                bind:value={sym}
+                id="symbol"
+                disabled={!canCreate && !$selectedWaypoint}
+            />
         </div>
         <div class="flex flex-col gap-1">
             <Label for="link">{i18n._('toolbar.waypoint.link')}</Label>
